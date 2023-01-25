@@ -23,7 +23,7 @@ All services are run using a virtual environment found in `/data/uploader_venv`
 
 Script to execute uploader is found in: `/data/run-uploader.sh`
 
-This shell script runs the uploader python module
+This shell script runs the uploader python module. It is set to run **22** instances of the uploader service.
 
 ### uploader-queue-missed service
 
