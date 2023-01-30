@@ -10,12 +10,13 @@ Video pipeline process looks like this:
 
 | Description                           | Code           | Deployment         |
 |---------------------------------------|----------------|--------------------|
-| Capture video on cameras | | |
-| write to `/out` as native h.264 files | | |
-| Sokobon converts the videos in `/out` to mpeg4 and writes to `/data/`| upload_loop | |
-| Sokobon uploads the mpeg4 to mini, located on the controlPC | upload_loop | |
-| classroom-video-uploader uploads mpeg4 files to video-service | [classroom-video-uploader](https://github.com/WildflowerSchools/classroom-video-uploader) | |
-| wf-classroom-video-store stores video files in EFS and metadata in a mongoDB | [wf-classroom-video-store](https://github.com/WildflowerSchools/wf-classroom-video-store) | |
+| Capture video on cameras | [capture_loop](https://github.com/WildflowerSchools/classroom-node/blob/main/capture/__init__.py#L79) | [capture playbook](https://github.com/WildflowerSchools/wf-deployment-manifests/blob/main/classroom_v2/ansible/playbooks/capture.yml) |
+| write to `/out` as native h.264 files | [capture_loop](https://github.com/WildflowerSchools/classroom-node/blob/main/capture/__init__.py#L79) | [capture playbook](https://github.com/WildflowerSchools/wf-deployment-manifests/blob/main/classroom_v2/ansible/playbooks/capture.yml) |
+| sokoban converts the videos in `/out` to mpeg4 and writes to `/data/`| [upload_loop](https://github.com/WildflowerSchools/classroom-node/blob/main/capture/__init__.py#L152) | [sokoban playbook](https://github.com/WildflowerSchools/wf-deployment-manifests/blob/main/classroom_v2/ansible/playbooks/sokoban.yml) |
+| Sokobon uploads the mpeg4 to mini, located on the controlPC | [upload_loop](https://github.com/WildflowerSchools/classroom-node/blob/main/capture/__init__.py#L152) | [sokoban playbook](https://github.com/WildflowerSchools/wf-deployment-manifests/blob/main/classroom_v2/ansible/playbooks/sokoban.yml) |
+| Minio stores files (S3 clone) |  | [minio playbook](https://github.com/WildflowerSchools/wf-deployment-manifests/blob/main/classroom_v2/ansible/playbooks/minio.yml) |
+| classroom-video-uploader uploads mpeg4 files to video-service | [classroom-video-uploader](https://github.com/WildflowerSchools/classroom-video-uploader) | [uploader playbook](https://github.com/WildflowerSchools/wf-deployment-manifests/blob/main/classroom_v2/ansible/playbooks/uploader.yml) |
+| wf-classroom-video-store stores video files in EFS and metadata in a mongoDB | [wf-classroom-video-store](https://github.com/WildflowerSchools/wf-classroom-video-store) | [kustomization for video service](https://github.com/WildflowerSchools/wf-deployment-manifests/blob/main/cloud/k8s/services/video/prod/kustomization.yaml) |
 
 ## Cron Schedule
 
