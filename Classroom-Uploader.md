@@ -2,7 +2,7 @@
 
 The classroom uploader service (as well as the queue-missed, queue-janitor, and minio services) run via supervisor
 
-The services are scheduled via cron, which is managed by ansible, playbooks are on @wildflowerschools/we-deployment-manifests
+The services are scheduled via cron, which is managed by ansible, playbooks are on [Vue](https://github.com/wildflowerschools/we-deployment-manifests)
 
 ## Cron Schedule
 
