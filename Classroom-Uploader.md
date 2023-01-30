@@ -2,7 +2,20 @@
 
 The classroom uploader service (as well as the queue-missed, queue-janitor, and minio services) run via supervisor
 
-The services are scheduled via cron, which is managed by ansible, playbooks are on [Vue](https://github.com/wildflowerschools/we-deployment-manifests)
+The services are scheduled via cron, which is managed by ansible, playbooks are on [wf-deployment-manifests](https://github.com/WildflowerSchools/wf-deployment-manifests).
+
+Uploader codebase can be found at [classroom-video-uploader](https://github.com/WildflowerSchools/classroom-video-uploader).
+
+Video pipeline process looks like this:
+
+| Description                           | Code           | Deployment         |
+|---------------------------------------|----------------|--------------------|
+| Capture video on cameras | | |
+| write to `/out` as native h.264 files | | |
+| Sokobon converts the videos in `/out` to mpeg4 and writes to `/data/`| upload_loop | |
+| Sokobon uploads the mpeg4 to mini, located on the controlPC | upload_loop | |
+| classroom-video-uploader uploads mpeg4 files to video-service | [classroom-video-uploader](https://github.com/WildflowerSchools/classroom-video-uploader) | |
+| wf-classroom-video-store stores video files in EFS and metadata in a mongoDB | [wf-classroom-video-store](https://github.com/WildflowerSchools/wf-classroom-video-store) | |
 
 ## Cron Schedule
 
